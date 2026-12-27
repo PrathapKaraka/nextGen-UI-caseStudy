@@ -11,20 +11,20 @@ const seedAlerts = (): Alert[] => [
     source: 'billing-svc',
     severity: 'CRITICAL',
     status: 'OPEN',
-    createdAt: '2026-08-18T10:00:00Z',
+    createdAt: '2026-12-27T08:00:00Z',
     summary: 'Checkout ledger stalled',
-    history: [{ state: 'OPEN', ts: '2026-08-18T10:00:00Z' }],
+    history: [{ state: 'OPEN', ts: '2026-12-27T08:00:00Z' }],
   },
   {
     id: 'AL-042',
     source: 'billing-svc',
     severity: 'HIGH',
     status: 'ESCALATED',
-    createdAt: '2026-08-17T22:10:00Z',
+    createdAt: '2026-12-26T20:10:00Z',
     summary: 'Invoice reconciliation consumer stalled',
     history: [
-      { state: 'OPEN', ts: '2026-08-17T22:10:00Z' },
-      { state: 'ESCALATED', ts: '2026-08-17T22:34:00Z' },
+      { state: 'OPEN', ts: '2026-12-26T20:10:00Z' },
+      { state: 'ESCALATED', ts: '2026-12-26T20:34:00Z' },
     ],
   },
   {
@@ -32,11 +32,11 @@ const seedAlerts = (): Alert[] => [
     source: 'auth-svc',
     severity: 'LOW',
     status: 'AUTO_CLOSED',
-    createdAt: '2026-08-16T08:00:00Z',
+    createdAt: '2026-12-25T08:00:00Z',
     summary: 'Transient token skew',
     history: [
-      { state: 'OPEN', ts: '2026-08-16T08:00:00Z' },
-      { state: 'AUTO_CLOSED', ts: '2026-08-16T08:15:00Z', note: 'Recovered' },
+      { state: 'OPEN', ts: '2026-12-25T08:00:00Z' },
+      { state: 'AUTO_CLOSED', ts: '2026-12-25T08:15:00Z', note: 'Recovered' },
     ],
   },
   {
@@ -44,11 +44,11 @@ const seedAlerts = (): Alert[] => [
     source: 'tracking-svc',
     severity: 'MEDIUM',
     status: 'RESOLVED',
-    createdAt: '2026-08-15T07:00:00Z',
+    createdAt: '2026-12-24T07:00:00Z',
     summary: 'GPS lag resolved',
     history: [
-      { state: 'OPEN', ts: '2026-08-15T07:00:00Z' },
-      { state: 'RESOLVED', ts: '2026-08-15T07:20:00Z', note: 'Scaled workers' },
+      { state: 'OPEN', ts: '2026-12-24T07:00:00Z' },
+      { state: 'RESOLVED', ts: '2026-12-24T07:20:00Z', note: 'Scaled workers' },
     ],
   },
 ];
@@ -82,13 +82,14 @@ const findRow = (id: string) =>
 
 describe('Alert Console', () => {
   it('generates 60 alerts sorted newest-first including AL-042', () => {
-    const alerts = generateMockAlerts();
+    const anchor = Date.parse('2026-12-27T08:25:00Z');
+    const alerts = generateMockAlerts(60, anchor);
     expect(alerts).toHaveLength(60);
     expect(alerts.find((a) => a.id === 'AL-042')).toMatchObject({
       source: 'billing-svc',
       severity: 'HIGH',
       status: 'ESCALATED',
-      createdAt: '2026-08-17T22:10:00Z',
+      createdAt: '2026-12-26T20:25:00.000Z',
     });
 
     for (let i = 1; i < alerts.length; i++) {
@@ -166,7 +167,7 @@ describe('Alert Console', () => {
     pending[0].resolve({
       id: 'AL-042',
       note: 'Restarted consumer',
-      savedAt: '2026-08-18T11:00:00Z',
+      savedAt: '2026-12-27T08:30:00Z',
     });
 
     await waitFor(() => {
@@ -217,7 +218,7 @@ describe('Alert Console', () => {
     pending[0].resolve({
       id: 'AL-042',
       note: 'Restarted consumer',
-      savedAt: '2026-08-18T11:00:00Z',
+      savedAt: '2026-12-27T08:30:00Z',
     });
 
     await waitFor(() => {

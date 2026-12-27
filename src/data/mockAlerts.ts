@@ -71,16 +71,15 @@ function makeHistory(createdAt: string, status: AlertStatus, idx: number): Histo
   return entries;
 }
 
-export function generateMockAlerts(count = 60): Alert[] {
-  const anchorMs = Date.parse('2026-08-18T10:30:00Z');
+export function generateMockAlerts(count = 60, anchorMs = Date.now()): Alert[] {
   const list: Alert[] = [];
 
   for (let i = 1; i <= count; i++) {
     const id = `AL-${String(i).padStart(3, '0')}`;
 
-    // Keep the exact AL-042 record from the prompt so worked examples match 1:1.
+    // Include AL-042 from the prompt with a recent timestamp relative to now.
     if (id === 'AL-042') {
-      const createdAt = '2026-08-17T22:10:00Z';
+      const createdAt = new Date(anchorMs - 12 * 60 * 60_000).toISOString();
       list.push({
         id,
         source: 'billing-svc',
@@ -90,7 +89,7 @@ export function generateMockAlerts(count = 60): Alert[] {
         summary: 'Invoice reconciliation consumer stalled',
         history: [
           { state: 'OPEN', ts: createdAt },
-          { state: 'ESCALATED', ts: '2026-08-17T22:34:00Z' },
+          { state: 'ESCALATED', ts: addMinutes(createdAt, 24) },
         ],
       });
       continue;

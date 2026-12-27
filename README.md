@@ -14,7 +14,7 @@ npm run build     # Type-check (tsc -b) and production bundle
 ## Implemented Requirements
 
 1. **Alert Table (`AlertTable`)**
-   - 60 deterministically generated alerts (`AL-001`–`AL-060`), explicitly including `AL-042` (`billing-svc`, `HIGH`, `ESCALATED`, `2026-08-17T22:10:00Z`).
+   - 60 deterministically generated alerts (`AL-001`–`AL-060`) with timestamps anchored to the current time, explicitly including `AL-042` (`billing-svc`, `HIGH`, `ESCALATED`).
    - Columns: `ID`, `Source`, `Severity`, `Status`, `Created (newest first)`, and `Action`.
    - Severity chips with WCAG AA contrast: `CRITICAL` (dark red), `HIGH` (red), `MEDIUM` (yellow), `LOW` (green), each paired with a text label and dot indicator.
    - Keyboard-navigable rows (`tabIndex`, `Enter` / `Space` to select).
