@@ -1,0 +1,28 @@
+:root {
+  --border: #e2e8f0;
+  --muted: #475569;
+  --faint: #64748b;
+  --blue: #2563eb;
+  --subtle: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f1f5f9;
+  color: #0f172a;
+  line-height: 1.45;
+}
+
+button, select, textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}

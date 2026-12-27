@@ -1,0 +1,45 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.spinner {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.savingTag {
+  font-weight: 400;
+  text-transform: lowercase;
+}
+
+.critical { background: #7f1d1d; color: #fff; }
+.high { background: #dc2626; color: #fff; }
+.medium { background: #fef08a; color: #713f12; }
+.low { background: #dcfce7; color: #14532d; }
+
+.open { background: #dbeafe; color: #1e40af; }
+.escalated { background: #ffedd5; color: #9a3412; }
+.auto_closed { background: #e2e8f0; color: #334155; }
+.resolved { background: #d1fae5; color: #065f46; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
