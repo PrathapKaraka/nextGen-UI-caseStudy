@@ -60,7 +60,4 @@ src/
 └── __tests__/alertConsole.test.tsx
 ```
 
-**Trade-offs worth mentioning in the walkthrough:**
-- **No pagination / virtualization:** 60 rows render instantaneously with sticky headers; for 10,000+ rows, add windowing (e.g., `@tanstack/react-virtual`) and server-side filtering/pagination.
-- **Local state hook vs. Redux/Zustand:** A single `useAlerts` hook keeps the bundle tiny and avoids boilerplate for one screen; for multi-page ops consoles, promote alerts to TanStack Query (server cache + optimistic mutations) or Redux Toolkit.
-- **Per-alert saving state:** Tracking in-flight IDs in a `Set` / map lets operators resolve multiple alerts independently without blocking the whole UI.
+
