@@ -47,8 +47,8 @@
 }
 
 .metric dt { color: #94a3b8; }
-.metric dd { margin: 0; font-weight: 700; }
+.metric dd { margin: 0; font-weight: 700; color: #7dd3fc; }
 .warn dd { color: #fdba74; }
-.crit dd { color: #fca5a5; }
+.crit dd { color: #fda4af; }
 .ok dd { color: #6ee7b7; }
 .toggle { cursor: pointer; }
